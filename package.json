@@ -1,5 +1,7 @@
 {
   "name": "blurrow",
+  "license": "MIT",
+  "author": "Aleksei Talisainen",
   "private": true,
   "version": "1.0.0",
   "type": "module",

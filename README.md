@@ -200,7 +200,12 @@ about 40 builds a month. Public repositories have no limit.
   and PNG are not affected.
 * From a HEIC file holding several pictures (a burst, for example), the primary picture is opened.
 
-## Licences of the parts used
+## Licence
+
+Blurrow is free and open source under the [MIT licence](LICENSE), © 2026 Aleksei Talisainen:
+you may use, copy, change and share it, also commercially, as long as the copyright notice stays.
+
+### Parts used
 
 * Glass elements: [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass),
   © Bilal Abdullah Gürşen, MIT licence (`src/components/liquid-glass/LICENSE`).

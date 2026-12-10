@@ -2,6 +2,8 @@
 name = "blurrow"
 version = "1.0.0"
 description = "Blur faces on photos"
+authors = ["Aleksei Talisainen"]
+license = "MIT"
 edition = "2021"
 
 [lib]
