@@ -1,7 +1,9 @@
 # Blurrow
 
-**Face blur for photos.** A small desktop program for blurring faces in photos. Open a photo, draw around the faces with
-the mouse and press **Save**: a copy with the faces blurred appears next to the original.
+**Face blur for photos.** A desktop program for blurring faces in as few steps as possible.
+Drag in a photo, draw around the faces with the mouse and press **Save**: a copy with the faces
+blurred appears next to the original. No confirmation dialogs, no settings menus. Made for people
+who have a lot of photos to process and want to save time.
 
 ![Blurrow](docs/screenshot.jpg)
 

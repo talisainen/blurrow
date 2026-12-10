@@ -10,6 +10,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    # a change to the description or the screenshot alone does not need a new build
+    paths-ignore: ['**.md', 'docs/**']
   release:
     types: [published]
 
