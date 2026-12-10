@@ -1,206 +1,207 @@
 # Face Blur
 
-Программа для размытия лиц на фотографиях. Откройте фото, обведите лица мышью и нажмите
-**Save**: рядом с оригиналом появится копия с размытыми лицами.
+A small desktop program for blurring faces in photos. Open a photo, draw around the faces with
+the mouse and press **Save**: a copy with the faces blurred appears next to the original.
 
 ![Face Blur](docs/screenshot.jpg)
 
-* Открывает **JPEG, PNG и HEIC** (фото с iPhone).
-* Лицо размывается так, что его нельзя узнать или «восстановить» резкостью. Края области
-  мягко растушёваны и не выделяются на снимке.
-* Фото обрабатывается только на вашем компьютере, в интернет ничего не отправляется.
-* Работает в Windows 10/11 и macOS 11 или новее, размер программы около 5 МБ.
+* Opens **JPEG, PNG and HEIC** (iPhone photos).
+* A face is blurred so that it cannot be recognised or "restored" by sharpening. The edges of
+  each area are feathered, so they do not stand out in the picture.
+* Photos are processed only on your computer; nothing is sent to the internet.
+* Runs on Windows 10/11 and macOS 11 or later. The program is about 5 MB.
 
-Надписи в программе на английском. Ниже названия кнопок приведены так, как они выглядят на экране.
+## Download
 
----
-
-## Как пользоваться
-
-Краткая справка есть и в самой программе: кнопка **?** рядом с **Open** или клавиша **F1**.
-
-### 1. Откройте фото
-* Перетащите файл JPEG, PNG или HEIC в окно программы, **или**
-* нажмите **Open** (Ctrl+O, на Mac ⌘O), **или** щёлкните по пустой области окна.
-
-Если открыть другое фото, текущее закроется **без сохранения**.
-
-### 2. Отметьте лица
-Инструмент выбирается переключателем вверху по центру.
-
-* **Free-form** (произвольная форма, выбран сразу; клавиша **F**). Нажмите левую кнопку мыши
-  и, не отпуская, обведите лицо. Когда вы отпустите кнопку, контур замкнётся сам.
-* **Ellipse** (эллипс; клавиша **E**). Протяните мышью от одного угла до другого. С зажатой
-  **Shift** получится круг.
-
-Областей может быть сколько угодно. Каждая размывается сразу, как только вы отпустите кнопку мыши.
-Жёлтый пунктир показывает границы областей. Он виден только на экране и в файл не попадает.
-Выключить его можно переключателем **Outlines**.
-
-### 3. Исправьте, если нужно
-* **Удалить одну область:** щёлкните по ней **правой кнопкой мыши**.
-* **Отменить последнюю область:** кнопка **↶** (Ctrl+Z, на Mac ⌘Z).
-* **Удалить все области:** кнопка с корзиной.
-* **Blur strength** (сила размытия, 1–10, по умолчанию 7): чем больше, тем меньше деталей остаётся.
-* **Feather %** (растушёвка, 0–50 %, по умолчанию 20 %): ширина мягкого перехода вокруг области,
-  в процентах от её размера.
-
-Ползунки меняют все области сразу, и результат виден на экране.
-
-### 4. Сохраните
-Нажмите **Save** (Ctrl+S, на Mac ⌘S). Программа ничего не спрашивает:
-
-* файл сохраняется **в ту же папку, где лежит исходное фото**;
-* имя — исходное, с добавкой **`_blurred`**, формат всегда JPEG:
-  `IMG_0042.HEIC` → `IMG_0042_blurred.jpg`, `party.png` → `party_blurred.jpg`;
-* если поставить галочку **Save to _blurred folder** (справа внизу, под именем файла), копия
-  сохраняется не рядом с фото, а в подпапку **`_blurred`** той же папки:
-  `Отпуск/IMG_0042.HEIC` → `Отпуск/_blurred/IMG_0042_blurred.jpg`. Папка создаётся сама,
-  если её ещё нет. По умолчанию галочка снята; программа запоминает ваш выбор до следующего раза;
-* **исходное фото не изменяется**;
-* если файл с таким именем уже есть (например, вы сохраняете второй раз), он заменяется;
-* из копии удаляются служебные данные снимка (EXIF): место съёмки (GPS), дата, модель камеры.
-
-Пока идёт сохранение, на кнопке написано **Saving…**. Затем она на пару секунд становится
-зелёной с надписью **Saved**, а в углу окна появляется уведомление с полным путём к файлу.
-
-### Клавиши
-
-| Клавиша | Действие |
+| System | File |
 |---|---|
-| F | инструмент Free-form |
-| E | инструмент Ellipse |
-| Shift (при рисовании эллипса) | круг |
-| Правая кнопка мыши | удалить область под курсором |
-| Ctrl+Z / ⌘Z | отменить последнюю область |
-| Ctrl+O / ⌘O | открыть фото |
-| Ctrl+S / ⌘S | сохранить |
-| F1 или ? | справка |
+| Windows, no installation | [FaceBlur-portable.exe](https://github.com/talisainen/face-blur-glass/releases/latest/download/FaceBlur-portable.exe) |
+| Windows, installer | [FaceBlur-setup.exe](https://github.com/talisainen/face-blur-glass/releases/latest/download/FaceBlur-setup.exe) |
+| macOS (Apple Silicon and Intel) | [FaceBlur-mac.dmg](https://github.com/talisainen/face-blur-glass/releases/latest/download/FaceBlur-mac.dmg) |
+
+All versions: [Releases](https://github.com/talisainen/face-blur-glass/releases).
+
+* **Windows:** `FaceBlur-portable.exe` runs straight away. `FaceBlur-setup.exe` installs the
+  program and adds it to the Start menu.
+* **macOS:** open the `.dmg` and drag **Face Blur** into Applications.
+
+### Warning on first launch
+The program is not signed with a paid developer certificate, so the system warns about it.
+
+* **Windows:** "Windows protected your PC" → **More info** → **Run anyway**. Or remove the
+  "downloaded from the internet" mark beforehand: right-click the file → **Properties** → tick
+  **Unblock**. A copy you build on your own computer shows no warning at all.
+* **macOS:** right-click the program → **Open** → **Open**. If macOS says the program "is
+  damaged", run `xattr -cr "/Applications/Face Blur.app"` in Terminal.
 
 ---
 
-## Как работает размытие
+## How to use
 
-Обычное гауссово размытие только смягчает картинку, и часть деталей можно попытаться
-восстановить. Здесь детали **уничтожаются**: область уменьшается так, что лицо занимает всего
-несколько «ячеек» (при силе 7 — около 8 ячеек по ширине), затем увеличивается обратно и
-сглаживается. Мелких черт лица в результате просто нет.
+There is a short guide in the program itself: the **?** button next to **Open**, or the **F1** key.
 
-Растушёвка лежит **снаружи** обведённой области. Всё, что вы обвели, размыто полностью, а
-переход к остальному снимку начинается за контуром. Все размеры считаются от размера каждой
-области, поэтому маленькое лицо на групповом снимке и крупное на портрете размываются одинаково
-надёжно.
+### 1. Open a photo
+* Drag a JPEG, PNG or HEIC file onto the window, **or**
+* press **Open** (Ctrl+O, ⌘O on a Mac), **or** click the empty window.
+
+Opening another photo closes the current one **without saving**.
+
+### 2. Mark the faces
+Choose the tool with the switch at the top centre.
+
+* **Free-form** (selected at start; key **F**). Hold down the left mouse button and draw around
+  a face. When you let go, the outline closes by itself.
+* **Ellipse** (key **E**). Drag from one corner to the other. Hold **Shift** for a circle.
+
+Mark as many areas as you need. Each one is blurred as soon as you release the mouse button.
+The yellow dashed lines show the areas' borders. They are shown only on screen and are never
+saved. The **Outlines** switch turns them off.
+
+### 3. Correct if needed
+* **Delete one area:** **right-click** inside it.
+* **Undo the last area:** the **↶** button (Ctrl+Z, ⌘Z on a Mac).
+* **Delete all areas:** the bin button.
+* **Blur strength** (1–10, default 7): the higher, the less detail is left.
+* **Feather %** (0–50 %, default 20 %): the width of the soft edge around an area, as a
+  percentage of the area's size.
+
+The sliders change all areas at once, and you see the result on screen.
+
+### 4. Save
+Press **Save** (Ctrl+S, ⌘S on a Mac). The program asks nothing:
+
+* the file is saved **in the same folder as the original photo**;
+* its name is the original one with **`_blurred`** added, always as JPEG:
+  `IMG_0042.HEIC` → `IMG_0042_blurred.jpg`, `party.png` → `party_blurred.jpg`;
+* with **Save to _blurred folder** ticked (bottom right, under the file name), the copy goes
+  into a **`_blurred`** subfolder of that folder instead:
+  `Holiday/IMG_0042.HEIC` → `Holiday/_blurred/IMG_0042_blurred.jpg`. The folder is created if
+  it does not exist yet. The box is unticked at first, and the program remembers your choice;
+* **the original photo is never changed**;
+* a file with the same name (from an earlier save, for example) is replaced;
+* the copy carries none of the photo's metadata (EXIF): no location (GPS), date or camera model.
+
+While saving, the button says **Saving…**. Then it turns green for a couple of seconds with
+**Saved**, and a notification in the corner of the window shows the full path of the file.
+
+### Keys
+
+| Key | Action |
+|---|---|
+| F | Free-form tool |
+| E | Ellipse tool |
+| Shift (while drawing an ellipse) | circle |
+| Right mouse button | delete the area under the pointer |
+| Ctrl+Z / ⌘Z | undo the last area |
+| Ctrl+O / ⌘O | open a photo |
+| Ctrl+S / ⌘S | save |
+| F1 or ? | help |
 
 ---
 
-## Установка готовой программы
+## How the blur works
 
-Готовые файлы собираются автоматически на GitHub (см. ниже, «Сборка через GitHub»).
+An ordinary Gaussian blur only softens a picture, and some of the detail can be recovered. Here
+the detail is **destroyed**: the area is shrunk until the face covers only a few "cells" (about
+8 across at strength 7), then enlarged back and smoothed. The fine features of the face are
+simply no longer there.
 
-* **Windows:** `FaceBlur-portable.exe` запускается без установки. `Face Blur_…_x64-setup.exe` —
-  установщик с ярлыком в меню «Пуск».
-* **macOS:** откройте `.dmg` и перетащите **Face Blur** в «Программы». Один и тот же файл
-  работает на Mac с Apple Silicon и с Intel.
-
-### Предупреждение при первом запуске
-Программа не подписана платным сертификатом разработчика, поэтому система предупредит о ней.
-
-* **Windows:** «Windows защитила ваш компьютер» → **Подробнее** → **Выполнить в любом случае**.
-  Вместо этого можно снять пометку «скачано из интернета» заранее: правый щелчок по файлу →
-  **Свойства** → галочка **Разблокировать**. Если собрать программу на своём компьютере,
-  предупреждения не будет вовсе.
-* **macOS:** правый щелчок по программе → **Открыть** → **Открыть**. Если macOS пишет, что
-  программа «повреждена», выполните в Терминале `xattr -cr "/Applications/Face Blur.app"`.
+The feathering lies **outside** the outlined area. Everything you outlined is fully blurred, and
+the transition to the rest of the picture starts beyond the outline. All sizes are relative to
+each area's size, so a small face in a group photo and a large one in a portrait are blurred
+equally reliably.
 
 ---
 
-## Сборка на своём компьютере
+## Building it yourself
 
-Программа написана на TypeScript и React (интерфейс и обработка фото) и Rust (окно программы и
-работа с файлами, через [Tauri](https://tauri.app)).
+The program is written in TypeScript and React (the interface and the photo processing) and Rust
+(the window and file access, through [Tauri](https://tauri.app)).
 
-### Один раз: подготовка
+### Once: preparation
 
 **Windows**
-1. Установите **Rust**: https://rustup.rs. Установщик предложит поставить *Visual Studio Build
-   Tools* с компонентом «Разработка классических приложений на C++». Согласитесь.
-2. Установите **Node.js** версии LTS: https://nodejs.org.
-3. В PowerShell включите менеджер пакетов **pnpm**: `corepack enable`. Если команда выдаст
-   ошибку прав доступа, выполните вместо неё `npm install -g pnpm`.
+1. Install **Rust**: https://rustup.rs. The installer offers to install *Visual Studio Build
+   Tools* with "Desktop development with C++". Accept.
+2. Install **Node.js**, the LTS version: https://nodejs.org.
+3. In PowerShell, turn on the **pnpm** package manager: `corepack enable`. If that fails with a
+   permissions error, run `npm install -g pnpm` instead.
 
-WebView2, браузерный движок, на котором работает окно программы, в Windows 10 и 11 уже есть.
+WebView2, the browser engine the program's window runs on, is already part of Windows 10 and 11.
 
 **macOS**
-1. `xcode-select --install`: инструменты Apple для разработчиков.
-2. Установите **Rust** (https://rustup.rs) и **Node.js** LTS (https://nodejs.org), затем
-   выполните `corepack enable`.
+1. `xcode-select --install`: Apple's developer tools.
+2. Install **Rust** (https://rustup.rs) and **Node.js** LTS (https://nodejs.org), then run
+   `corepack enable`.
 
-### Каждый раз: сборка
-В терминале, **в папке проекта**:
+### Every time: build
+In a terminal, **in the project folder**:
 
 ```
 pnpm install
 pnpm tauri build
 ```
 
-Первая сборка идёт 5–10 минут, следующие — 1–2 минуты.
+The first build takes 5–10 minutes, later ones 1–2 minutes.
 
-| Система | Где результат |
+| System | Result |
 |---|---|
-| Windows | `src-tauri\target\release\face-blur.exe` и установщик в `src-tauri\target\release\bundle\nsis\` |
-| macOS | `src-tauri/target/release/bundle/macos/Face Blur.app` и `src-tauri/target/release/bundle/dmg/` |
+| Windows | `src-tauri\target\release\face-blur.exe`, and the installer in `src-tauri\target\release\bundle\nsis\` |
+| macOS | `src-tauri/target/release/bundle/macos/Face Blur.app` and `src-tauri/target/release/bundle/dmg/` |
 
-**Пробный запуск без сборки:** `pnpm tauri dev`. Откроется окно программы; если поменять и
-сохранить файл в папке `src`, окно обновится само.
+**Trying it out without a build:** `pnpm tauri dev`. The program's window opens, and when you
+change and save a file in `src`, the window updates by itself.
 
 ---
 
-## Сборка через GitHub
+## Building on GitHub
 
-Программу для Windows можно собрать только на Windows, а для Mac — только на Mac. Если одной из
-этих систем у вас нет, сборку сделает GitHub.
+A Windows program can only be built on Windows, and a Mac program only on a Mac. GitHub can do
+the build for whichever system you do not have.
 
-* **GitHub Actions** — бесплатные компьютеры GitHub с Windows и macOS. Что на них делать,
-  записано в файле `.github/workflows/build.yml`: это те же `pnpm install` и `pnpm tauri build`.
-* Сборка запускается сама при каждом изменении в ветке `main`. Её можно запустить и вручную:
-  вкладка **Actions** → **Build** → **Run workflow**.
-* Через 10–15 минут внизу страницы запуска, в разделе **Artifacts**, появятся
-  `FaceBlur-windows` и `FaceBlur-macos`. GitHub хранит их 90 дней.
+* **GitHub Actions** gives free Windows and macOS computers. What they do is written in
+  `.github/workflows/build.yml`: the same `pnpm install` and `pnpm tauri build`.
+* A build starts by itself on every change to the `main` branch, or by hand: **Actions** tab →
+  **Build** → **Run workflow**. After 10–15 minutes, `FaceBlur-windows` and `FaceBlur-macos`
+  appear at the bottom of the run's page, under **Artifacts**. They are kept for 90 days and
+  can only be downloaded by people signed in to GitHub with access to the repository.
+* **To publish a version** for the download links above: **Releases** → **Draft a new
+  release** → in **Choose a tag** type a new tag such as `v1.1.0` → **Publish release**. The
+  build starts, and 10–15 minutes later the three files are attached to the release.
 
-Бесплатный лимит для приватного репозитория — 2000 минут в месяц. Минута на Mac считается за
-десять, так что одна полная сборка (около 4 минут на Mac и 10 минут на Windows) расходует
-примерно 50 минут, то есть хватает примерно на 40 сборок в месяц. Для публичных репозиториев
-лимита нет.
+In a private repository the free allowance is 2,000 minutes a month. A Mac minute counts as ten,
+so one full build (about 4 minutes on a Mac and 10 on Windows) uses about 50 minutes, enough for
+about 40 builds a month. Public repositories have no limit.
 
 ---
 
-## Устройство проекта
+## Project layout
 
-| Путь | Что там |
+| Path | Contents |
 |---|---|
-| `src/App.tsx` | экран программы: панели, кнопки, рисование мышью |
-| `src/Help.tsx` | окно справки |
-| `src/engine/blur.ts` | алгоритм размытия |
-| `src/engine/image-io.ts` | открытие JPEG/PNG/HEIC и запись JPEG |
-| `src/platform.ts` | связь с системой: чтение файла, сохранение, перетаскивание, диалог «Открыть» |
-| `src/components/liquid-glass/` | стеклянные элементы интерфейса из библиотеки Liquid Glass UI, скопированы без изменений |
-| `src-tauri/src/lib.rs` | часть на Rust: чтение и запись файлов |
-| `src-tauri/tauri.conf.json` | название, размер окна, значки, форматы установщиков |
-| `app-icon.png` | исходный значок. После его изменения выполните `pnpm tauri icon app-icon.png` |
+| `src/App.tsx` | the program's screen: panels, buttons, drawing with the mouse |
+| `src/Help.tsx` | the help window |
+| `src/engine/blur.ts` | the blur algorithm |
+| `src/engine/image-io.ts` | opening JPEG/PNG/HEIC and writing JPEG |
+| `src/platform.ts` | talking to the system: reading a file, saving, drag and drop, the Open dialog |
+| `src/components/liquid-glass/` | the glass interface elements from the Liquid Glass UI library, copied unchanged |
+| `src-tauri/src/lib.rs` | the Rust part: reading and writing files |
+| `src-tauri/tauri.conf.json` | name, window size, icons, installer formats |
+| `app-icon.png` | the source icon. After changing it, run `pnpm tauri icon app-icon.png` |
 
-## Ограничения
+## Limitations
 
-* Стеклянный эффект требует WebGL2 (Windows 10/11, macOS 12 и новее). Если его нет, элементы
-  показываются в простом виде, а программа работает как обычно.
-* Фото HEIC с iPhone снимаются в расширенном цветовом пространстве (Display P3). Декодер
-  переводит их в обычное sRGB, поэтому сохранённая копия может выглядеть чуть менее
-  насыщенной, чем оригинал. JPEG и PNG это не касается.
-* Из HEIC-файла, где несколько снимков (например, серия), открывается основной снимок.
+* The glass effect needs WebGL2 (Windows 10/11, macOS 12 and later). Without it the elements
+  are drawn plainly, and the program works as usual.
+* iPhone HEIC photos are taken in a wide colour space (Display P3). The decoder converts them
+  to ordinary sRGB, so the saved copy can look slightly less saturated than the original. JPEG
+  and PNG are not affected.
+* From a HEIC file holding several pictures (a burst, for example), the primary picture is opened.
 
-## Лицензии использованных частей
+## Licences of the parts used
 
-* Стеклянные элементы — [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass),
-  © Bilal Abdullah Gürşen, лицензия MIT (`src/components/liquid-glass/LICENSE`).
-* Декодер HEIC — [libheif-js](https://github.com/catdad-experiments/libheif-js) / libheif,
-  лицензия LGPL-3.0.
-* Окно программы — [Tauri](https://tauri.app), лицензии MIT / Apache-2.0.
+* Glass elements: [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass),
+  © Bilal Abdullah Gürşen, MIT licence (`src/components/liquid-glass/LICENSE`).
+* HEIC decoder: [libheif-js](https://github.com/catdad-experiments/libheif-js) / libheif,
+  LGPL-3.0 licence.
+* The program's window: [Tauri](https://tauri.app), MIT / Apache-2.0 licences.
