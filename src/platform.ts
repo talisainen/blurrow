@@ -14,10 +14,15 @@ export type Source = { path: string; read: () => Promise<ArrayBuffer> }
 const fromPath = (path: string): Source => ({ path, read: () => invoke<ArrayBuffer>('read_file', { path }) })
 const fromFile = (file: File): Source => ({ path: file.name, read: () => file.arrayBuffer() })
 
-/** Writes the JPEG next to the original as <name>_blurred.jpg and returns its path. */
-export async function saveBlurred(source: Source, jpeg: ArrayBuffer): Promise<string> {
+/**
+ * Writes the JPEG as <name>_blurred.jpg next to the original, or in a _blurred
+ * subfolder there, and returns its path. (In a browser it is just downloaded.)
+ */
+export async function saveBlurred(source: Source, jpeg: ArrayBuffer, subfolder: boolean): Promise<string> {
   if (inTauri) {
-    return invoke<string>('save_blurred', jpeg, { headers: { 'x-source': encodeURIComponent(source.path) } })
+    return invoke<string>('save_blurred', jpeg, {
+      headers: { 'x-source': encodeURIComponent(source.path), 'x-subfolder': subfolder ? '1' : '0' },
+    })
   }
   const name = source.path.replace(/\.[^.]+$/, '') + '_blurred.jpg'
   const a = document.createElement('a')
@@ -76,6 +81,11 @@ export async function openDialog(): Promise<Source | null> {
     input.click()
   })
 }
+
+/** The "Save to _blurred folder" choice, remembered between launches. Off until ticked. */
+const SUBFOLDER_KEY = 'saveToSubfolder'
+export const loadSubfolder = () => localStorage.getItem(SUBFOLDER_KEY) === '1'
+export const storeSubfolder = (on: boolean) => localStorage.setItem(SUBFOLDER_KEY, on ? '1' : '0')
 
 /** A file given on the command line ("Open with…", or a photo dropped on the program's icon). */
 export async function initialFile(): Promise<Source | null> {

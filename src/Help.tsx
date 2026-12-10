@@ -71,6 +71,10 @@ export function Help({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
               <b>Save</b> (<Key>{MOD} S</Key>) writes a JPEG <b>in the same folder as the photo</b>, without asking, named with{' '}
               <b>_blurred</b> added: <i>IMG_0042.HEIC</i> → <i>IMG_0042_blurred.jpg</i>.
             </li>
+            <li>
+              Tick <b>Save to _blurred folder</b> (bottom right) to put the copy in a <b>_blurred</b> subfolder next to the photo
+              instead: <i>_blurred/IMG_0042_blurred.jpg</i>. The folder is created if needed, and the choice is remembered.
+            </li>
             <li>The original photo is never changed. A file with that name from an earlier save is replaced.</li>
             <li>The copy has no location (GPS), date or camera details.</li>
           </Section>

@@ -4,13 +4,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 
 import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassTabs } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
+import { Checkbox } from '@/components/liquid-glass/controls/Checkbox'
 import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
 import { blurShapes, bounds, contains, ctx2d, DEFAULT_FEATHER, DEFAULT_STRENGTH, makeCanvas, type Point, type Shape } from './engine/blur'
 import { copyCanvas, decode, encodeJpeg, extOf, nameOf, previewOf, SUPPORTED } from './engine/image-io'
 import { Help } from './Help'
-import { initialFile, listenForDrops, openDialog, saveBlurred, type Source } from './platform'
+import { initialFile, listenForDrops, loadSubfolder, openDialog, saveBlurred, storeSubfolder, type Source } from './platform'
 
 type Tool = 'ellipse' | 'poly'
 type Photo = { source: Source; full: HTMLCanvasElement; preview: HTMLCanvasElement; scale: number }
@@ -31,6 +32,7 @@ export default function App() {
   const [draft, setDraft] = useState<Point[] | null>(null) // the shape being drawn (for the screen)
   const drawing = useRef<Point[] | null>(null) // the same points, always current
   const [box, setBox] = useState({ w: 0, h: 0 })
+  const [subfolder, setSubfolder] = useState(loadSubfolder)
   const [saving, setSaving] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [help, setHelp] = useState(false)
 
@@ -205,7 +207,7 @@ export default function App() {
       await nextFrame() // let the button show "Saving" first
       const c = copyCanvas(photo.full)
       blurShapes(c, shapes, strength, feather, 1)
-      const out = await saveBlurred(photo.source, await encodeJpeg(c))
+      const out = await saveBlurred(photo.source, await encodeJpeg(c), subfolder)
       setSaving('saved')
       toast.success('Saved', { description: out })
       setTimeout(() => setSaving((s) => (s === 'saved' ? 'idle' : s)), SAVED_FOR)
@@ -215,7 +217,12 @@ export default function App() {
     } finally {
       busy.current = false
     }
-  }, [photo, shapes, strength, feather])
+  }, [photo, shapes, strength, feather, subfolder])
+
+  const toggleSubfolder = (on: boolean) => {
+    setSubfolder(on)
+    storeSubfolder(on)
+  }
 
   // ── keyboard ───────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -358,15 +365,27 @@ export default function App() {
             <RangeSlider label="Feather %" min={0} max={50} value={feather} onChange={setFeather} size="sm" color="#34c759" />
           </div>
           <Switch label="Outlines" size="sm" checked={outlines} onChange={setOutlines} />
-          <div className="w-44 truncate text-right text-xs text-white/55">
+          <div className="flex w-44 flex-col items-end gap-1 text-right text-xs text-white/55">
             {photo ? (
-              <>
+              <div className="w-full truncate">
                 <div className="truncate text-white/80">{nameOf(photo.source.path)}</div>
                 {photo.full.width} × {photo.full.height} · {shapes.length} {shapes.length === 1 ? 'area' : 'areas'}
-              </>
+              </div>
             ) : (
-              'No photo'
+              <div>No photo</div>
             )}
+            {/* where Save writes: kept quiet on purpose, a small muted line under the file info */}
+            <div className="flex items-center gap-1.5">
+              <span className="-my-2 inline-flex">
+                <Checkbox label="" size="sm" checked={subfolder} onChange={toggleSubfolder} />
+              </span>
+              <span
+                className={`cursor-pointer select-none ${subfolder ? 'text-white/80' : ''}`}
+                onClick={() => toggleSubfolder(!subfolder)}
+              >
+                Save to _blurred folder
+              </span>
+            </div>
           </div>
         </div>
       </footer>
