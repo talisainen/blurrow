@@ -1,5 +1,5 @@
 /**
- * Face blur, the same algorithm as the Python version (blur_engine.py).
+ * How a marked area is blurred.
  *
  * 1. Detail is DESTROYED, not only softened: the area around a shape is
  *    shrunk so the shape is only a few "cells" across, enlarged again and

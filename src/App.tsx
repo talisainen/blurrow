@@ -1,25 +1,28 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { CircleIcon, Delete02Icon, DrawingModeIcon, FolderOpenIcon, Undo02Icon } from '@hugeicons/core-free-icons'
+import { CircleIcon, Delete02Icon, DrawingModeIcon, FloppyDiskIcon, FolderOpenIcon, Loading03Icon, Tick02Icon, Undo02Icon } from '@hugeicons/core-free-icons'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-import { GlassActionButton, GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassTabs } from '@/components/liquid-glass'
+import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassTabs } from '@/components/liquid-glass'
 import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import { Switch } from '@/components/liquid-glass/controls/Switch'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
 import { blurShapes, bounds, contains, ctx2d, DEFAULT_FEATHER, DEFAULT_STRENGTH, makeCanvas, type Point, type Shape } from './engine/blur'
 import { copyCanvas, decode, encodeJpeg, extOf, nameOf, previewOf, SUPPORTED } from './engine/image-io'
+import { Help } from './Help'
 import { initialFile, listenForDrops, openDialog, saveBlurred, type Source } from './platform'
 
 type Tool = 'ellipse' | 'poly'
 type Photo = { source: Source; full: HTMLCanvasElement; preview: HTMLCanvasElement; scale: number }
+
+const SAVED_FOR = 1600 // ms the button shows "Saved" before it is ready again
 
 const nextFrame = () => new Promise((r) => setTimeout(r, 30))
 
 export default function App() {
   const [photo, setPhoto] = useState<Photo | null>(null)
   const [shapes, setShapes] = useState<Shape[]>([])
-  const [tool, setTool] = useState<Tool>('ellipse')
+  const [tool, setTool] = useState<Tool>('poly') // free-form by default
   const [strength, setStrength] = useState(DEFAULT_STRENGTH)
   const [feather, setFeather] = useState(DEFAULT_FEATHER)
   const [outlines, setOutlines] = useState(true)
@@ -28,13 +31,14 @@ export default function App() {
   const [draft, setDraft] = useState<Point[] | null>(null) // the shape being drawn (for the screen)
   const drawing = useRef<Point[] | null>(null) // the same points, always current
   const [box, setBox] = useState({ w: 0, h: 0 })
+  const [saving, setSaving] = useState<'idle' | 'saving' | 'saved'>('idle')
+  const [help, setHelp] = useState(false)
 
   const stage = useRef<HTMLDivElement>(null)
   const view = useRef<HTMLCanvasElement>(null) // the photo on screen
   const ambient = useRef<HTMLCanvasElement>(null) // blurred photo behind everything, for the glass to bend
   const rendered = useRef<HTMLCanvasElement | null>(null) // preview with blur applied
   const added = useRef<Shape | null>(null) // set when only one shape was added: render it alone
-  const saveBox = useRef<HTMLSpanElement>(null) // holds the Save button (Ctrl+S presses it)
 
   // ── open a photo (the previous one is dropped without saving) ──────────────
   const load = useCallback(async (source: Source) => {
@@ -50,6 +54,7 @@ export default function App() {
       const { canvas: preview, scale } = previewOf(full)
       rendered.current = null
       setShapes([])
+      setSaving('idle')
       setPhoto({ source, full, preview, scale })
     } catch (e) {
       toast.error('Cannot open the photo', { description: `${nameOf(source.path)}: ${(e as Error).message ?? e}` })
@@ -191,31 +196,45 @@ export default function App() {
   const clear = () => setShapes([])
 
   // ── save: full resolution, no questions asked ──────────────────────────────
-  const save = async () => {
-    if (!photo) return
-    await nextFrame() // let the button show its spinner first
-    const c = copyCanvas(photo.full)
-    blurShapes(c, shapes, strength, feather, 1)
-    const out = await saveBlurred(photo.source, await encodeJpeg(c))
-    toast.success('Saved', { description: out })
-  }
+  const busy = useRef(false)
+  const save = useCallback(async () => {
+    if (!photo || busy.current) return
+    busy.current = true
+    setSaving('saving')
+    try {
+      await nextFrame() // let the button show "Saving" first
+      const c = copyCanvas(photo.full)
+      blurShapes(c, shapes, strength, feather, 1)
+      const out = await saveBlurred(photo.source, await encodeJpeg(c))
+      setSaving('saved')
+      toast.success('Saved', { description: out })
+      setTimeout(() => setSaving((s) => (s === 'saved' ? 'idle' : s)), SAVED_FOR)
+    } catch (e) {
+      setSaving('idle')
+      toast.error('Could not save', { description: String((e as Error)?.message ?? e) })
+    } finally {
+      busy.current = false
+    }
+  }, [photo, shapes, strength, feather])
 
   // ── keyboard ───────────────────────────────────────────────────────────────
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey
       const k = e.key.toLowerCase()
-      if (mod && k === 's') saveBox.current?.querySelector('button')?.click()
+      if (help) return // the help pane has the keyboard while it is open
+      if (mod && k === 's') save()
       else if (mod && k === 'z') undo()
       else if (mod && k === 'o') open()
       else if (!mod && k === 'e') setTool('ellipse')
       else if (!mod && k === 'f') setTool('poly')
+      else if (e.key === 'F1' || e.key === '?') setHelp(true)
       else return
       e.preventDefault()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+  }, [open, save, help])
 
   const path = (s: Point[], kind: Tool, closed: boolean) => {
     if (kind === 'ellipse') {
@@ -240,6 +259,7 @@ export default function App() {
         <GlassButton icon={<HugeiconsIcon icon={FolderOpenIcon} />} iconPosition="start" onClick={open}>
           Open
         </GlassButton>
+        <Help open={help} onOpenChange={setHelp} />
         <div className="mx-auto">
           <GlassTabs
             aria-label="Shape"
@@ -260,22 +280,16 @@ export default function App() {
             <HugeiconsIcon icon={Delete02Icon} />
           </GlassButtonGroupItem>
         </GlassButtonGroup>
-        <span ref={saveBox} className="ml-2 flex">
-        <GlassActionButton
+        <GlassButton
           material="tinted"
-          className="bg-blue-600 text-white"
+          className={`ml-2 text-white transition-colors ${saving === 'saved' ? 'bg-green-600' : 'bg-blue-600'}`}
           disabled={!photo}
-          pendingLabel="Saving"
-          successLabel="Saved"
-          errorLabel="Not saved, retry"
-          resetAfter={1600}
-          resetKey={photo}
-          onAction={save}
-          onActionError={(e) => toast.error('Could not save', { description: String((e as Error)?.message ?? e) })}
+          icon={<HugeiconsIcon icon={saving === 'saved' ? Tick02Icon : saving === 'saving' ? Loading03Icon : FloppyDiskIcon} className={saving === 'saving' ? 'animate-spin' : ''} />}
+          iconPosition="start"
+          onClick={save}
         >
-          Save
-        </GlassActionButton>
-        </span>
+          {saving === 'saved' ? 'Saved' : saving === 'saving' ? 'Saving…' : 'Save'}
+        </GlassButton>
       </header>
 
       {/* ── the photo ── */}
@@ -316,6 +330,19 @@ export default function App() {
           >
             <span className="text-2xl font-medium text-white/80">{loading ? 'Opening…' : 'Drop a photo here'}</span>
             <span className="text-sm text-white/45">JPEG · PNG · HEIC — or click to choose</span>
+            <span className="mt-6 max-w-md text-center text-sm leading-relaxed text-white/45">
+              Draw around each face · right-click an area to delete it · <b className="font-medium text-white/70">Save</b> writes{' '}
+              <i>name</i>_blurred.jpg next to the photo
+            </span>
+          </button>
+        )}
+        {!photo && (
+          <button
+            type="button"
+            onClick={() => setHelp(true)}
+            className="absolute bottom-6 cursor-pointer text-sm text-blue-400 underline-offset-4 hover:underline"
+          >
+            How to use · F1
           </button>
         )}
         {photo && hover && <div className="pointer-events-none absolute inset-0 rounded-3xl border-2 border-dashed border-blue-400 bg-blue-500/10" />}
