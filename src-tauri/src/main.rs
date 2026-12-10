@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    face_blur_lib::run()
+    blurrow_lib::run()
 }

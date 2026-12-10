@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Face Blur",
+  "productName": "Blurrow",
   "version": "1.0.0",
-  "identifier": "dev.faceblur.app",
+  "identifier": "dev.blurrow.app",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Face Blur",
+        "title": "Blurrow",
         "width": 1280,
         "height": 860,
         "minWidth": 900,

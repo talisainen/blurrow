@@ -1,11 +1,11 @@
 [package]
-name = "face-blur"
+name = "blurrow"
 version = "1.0.0"
 description = "Blur faces on photos"
 edition = "2021"
 
 [lib]
-name = "face_blur_lib"
+name = "blurrow_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

@@ -260,8 +260,8 @@ export default function App() {
       {/* ── top bar: name · tool · actions ── */}
       <header className="absolute inset-x-0 top-0 z-10 flex h-16 items-center gap-2 px-4">
         <span className="mr-2 text-[15px] tracking-tight">
-          <span className="font-light">Face</span>
           <span className="font-semibold">Blur</span>
+          <span className="font-light">row</span>
         </span>
         <GlassButton icon={<HugeiconsIcon icon={FolderOpenIcon} />} iconPosition="start" onClick={open}>
           Open

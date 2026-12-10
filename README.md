@@ -1,9 +1,9 @@
-# Face Blur
+# Blurrow
 
-A small desktop program for blurring faces in photos. Open a photo, draw around the faces with
+**Face blur for photos.** A small desktop program for blurring faces in photos. Open a photo, draw around the faces with
 the mouse and press **Save**: a copy with the faces blurred appears next to the original.
 
-![Face Blur](docs/screenshot.jpg)
+![Blurrow](docs/screenshot.jpg)
 
 * Opens **JPEG, PNG and HEIC** (iPhone photos).
 * A face is blurred so that it cannot be recognised or "restored" by sharpening. The edges of
@@ -15,15 +15,15 @@ the mouse and press **Save**: a copy with the faces blurred appears next to the 
 
 | System | File |
 |---|---|
-| Windows, no installation | [FaceBlur-portable.exe](https://github.com/talisainen/face-blur-glass/releases/latest/download/FaceBlur-portable.exe) |
-| Windows, installer | [FaceBlur-setup.exe](https://github.com/talisainen/face-blur-glass/releases/latest/download/FaceBlur-setup.exe) |
-| macOS (Apple Silicon and Intel) | [FaceBlur-mac.dmg](https://github.com/talisainen/face-blur-glass/releases/latest/download/FaceBlur-mac.dmg) |
+| Windows, no installation | [Blurrow-portable.exe](https://github.com/talisainen/blurrow/releases/latest/download/Blurrow-portable.exe) |
+| Windows, installer | [Blurrow-setup.exe](https://github.com/talisainen/blurrow/releases/latest/download/Blurrow-setup.exe) |
+| macOS (Apple Silicon and Intel) | [Blurrow-mac.dmg](https://github.com/talisainen/blurrow/releases/latest/download/Blurrow-mac.dmg) |
 
-All versions: [Releases](https://github.com/talisainen/face-blur-glass/releases).
+All versions: [Releases](https://github.com/talisainen/blurrow/releases).
 
-* **Windows:** `FaceBlur-portable.exe` runs straight away. `FaceBlur-setup.exe` installs the
+* **Windows:** `Blurrow-portable.exe` runs straight away. `Blurrow-setup.exe` installs the
   program and adds it to the Start menu.
-* **macOS:** open the `.dmg` and drag **Face Blur** into Applications.
+* **macOS:** open the `.dmg` and drag **Blurrow** into Applications.
 
 ### Warning on first launch
 The program is not signed with a paid developer certificate, so the system warns about it.
@@ -32,7 +32,7 @@ The program is not signed with a paid developer certificate, so the system warns
   "downloaded from the internet" mark beforehand: right-click the file → **Properties** → tick
   **Unblock**. A copy you build on your own computer shows no warning at all.
 * **macOS:** right-click the program → **Open** → **Open**. If macOS says the program "is
-  damaged", run `xattr -cr "/Applications/Face Blur.app"` in Terminal.
+  damaged", run `xattr -cr "/Applications/Blurrow.app"` in Terminal.
 
 ---
 
@@ -146,8 +146,8 @@ The first build takes 5–10 minutes, later ones 1–2 minutes.
 
 | System | Result |
 |---|---|
-| Windows | `src-tauri\target\release\face-blur.exe`, and the installer in `src-tauri\target\release\bundle\nsis\` |
-| macOS | `src-tauri/target/release/bundle/macos/Face Blur.app` and `src-tauri/target/release/bundle/dmg/` |
+| Windows | `src-tauri\target\release\blurrow.exe`, and the installer in `src-tauri\target\release\bundle\nsis\` |
+| macOS | `src-tauri/target/release/bundle/macos/Blurrow.app` and `src-tauri/target/release/bundle/dmg/` |
 
 **Trying it out without a build:** `pnpm tauri dev`. The program's window opens, and when you
 change and save a file in `src`, the window updates by itself.
@@ -162,7 +162,7 @@ the build for whichever system you do not have.
 * **GitHub Actions** gives free Windows and macOS computers. What they do is written in
   `.github/workflows/build.yml`: the same `pnpm install` and `pnpm tauri build`.
 * A build starts by itself on every change to the `main` branch, or by hand: **Actions** tab →
-  **Build** → **Run workflow**. After 10–15 minutes, `FaceBlur-windows` and `FaceBlur-macos`
+  **Build** → **Run workflow**. After 10–15 minutes, `Blurrow-windows` and `Blurrow-macos`
   appear at the bottom of the run's page, under **Artifacts**. They are kept for 90 days and
   can only be downloaded by people signed in to GitHub with access to the repository.
 * **To publish a version** for the download links above: **Releases** → **Draft a new

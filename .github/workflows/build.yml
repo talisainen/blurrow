@@ -1,4 +1,4 @@
-# Builds Face Blur for Windows and macOS on GitHub's computers.
+# Builds Blurrow for Windows and macOS on GitHub's computers.
 # - On every push to main (or by hand: Actions tab → "Build" → "Run workflow"):
 #   the results appear at the bottom of the finished run, under "Artifacts".
 # - When a release is published (Releases → "Draft a new release" → "Publish"):
@@ -55,14 +55,14 @@ jobs:
         shell: bash
         run: |
           mkdir out
-          cp src-tauri/target/release/face-blur.exe out/FaceBlur-portable.exe 2>/dev/null || true
-          cp src-tauri/target/release/bundle/nsis/*-setup.exe out/FaceBlur-setup.exe 2>/dev/null || true
-          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg out/FaceBlur-mac.dmg 2>/dev/null || true
+          cp src-tauri/target/release/blurrow.exe out/Blurrow-portable.exe 2>/dev/null || true
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe out/Blurrow-setup.exe 2>/dev/null || true
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg out/Blurrow-mac.dmg 2>/dev/null || true
           ls -la out
 
       - uses: actions/upload-artifact@v4
         with:
-          name: FaceBlur-${{ matrix.name }}
+          name: Blurrow-${{ matrix.name }}
           path: out/*
 
   release:

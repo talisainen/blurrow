@@ -34,7 +34,7 @@ export function Help({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
     <GlassDialog open={open} onOpenChange={onOpenChange}>
       <GlassDialogTrigger aria-label="Help" className="w-10 !px-0" icon={<HugeiconsIcon icon={HelpCircleIcon} />} />
       <GlassDialogContent className="w-[min(34rem,calc(100%-2rem))]">
-        <GlassDialogTitle>How to use Face Blur</GlassDialogTitle>
+        <GlassDialogTitle>How to use Blurrow</GlassDialogTitle>
         <GlassDialogDescription>Mark the faces on a photo, and Save writes a blurred copy next to it.</GlassDialogDescription>
         <div className="-mx-1 flex max-h-[calc(100dvh-15rem)] flex-col gap-4 overflow-y-auto px-1 text-left">
           <Section title="1 · Open a photo">

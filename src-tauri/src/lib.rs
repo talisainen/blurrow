@@ -1,4 +1,4 @@
-//! The small native part of Face Blur: reading a photo by its path and saving
+//! The small native part of Blurrow: reading a photo by its path and saving
 //! the result next to it. Everything else (the interface and the blurring)
 //! is in the web part, in ../src.
 
@@ -77,7 +77,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![read_file, save_blurred, initial_file])
         .run(tauri::generate_context!())
-        .expect("error while running Face Blur");
+        .expect("error while running Blurrow");
 }
 
 #[cfg(test)]
